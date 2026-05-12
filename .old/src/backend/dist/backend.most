@@ -1,0 +1,201 @@
+// Version: 1.0.0
+type BanquetHallId__657907770 = Nat;
+type BanquetHall__79884168 =
+  {
+    var amenities : [Text];
+    var basePricing : Nat;
+    var capacity : Nat;
+    var description : Text;
+    hotelId : HotelId__338023847;
+    id : BanquetHallId__657907770;
+    var name : Text;
+    var photos : [ExternalBlob__671167343];
+    var status : HotelStatus__777858358
+  };
+type BanquetInquiryId__549397745 = Nat;
+type BanquetInquiry__534345095 =
+  {
+    var adminNotes : Text;
+    banquetHallId : BanquetHallId__657907770;
+    createdAt : Timestamp__301639476;
+    eventDate : Text;
+    eventType : Text;
+    guestCount : Nat;
+    guestEmail : Text;
+    guestName : Text;
+    guestPhone : Text;
+    hotelId : HotelId__338023847;
+    id : BanquetInquiryId__549397745;
+    message : Text;
+    var status : InquiryStatus__14405731
+  };
+type BookingId__572944220 = Nat;
+type BookingStatus__96719981 =
+  {#Cancelled; #CheckedIn; #CheckedOut; #Confirmed; #PendingPayment};
+type Booking__628731632 =
+  {
+    var bookingStatus : BookingStatus__96719981;
+    checkIn : Text;
+    checkOut : Text;
+    createdAt : Timestamp__301639476;
+    guestCount : Nat;
+    guestEmail : Text;
+    guestName : Text;
+    guestPhone : Text;
+    hotelId : HotelId__338023847;
+    id : BookingId__572944220;
+    var paymentStatus : PaymentStatus__1050999476;
+    var razorpayOrderId : Text;
+    var razorpayPaymentId : Text;
+    roomId : RoomId__905989824;
+    specialRequests : Text;
+    totalAmount : Nat
+  };
+type CorporatePackageId__918985559 = Nat;
+type CorporatePackage__339378561 =
+  {
+    var description : Text;
+    var groupDiscountTiers : Text;
+    hotelId : HotelId__338023847;
+    id : CorporatePackageId__918985559;
+    var includedServices : [Text];
+    var minStay : Nat;
+    var name : Text;
+    var ratePerRoomPerNight : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type HotelId__338023847 = Nat;
+type HotelStatus__777858358 = {#Active; #Inactive};
+type Hotel__88975725 =
+  {
+    var address : Text;
+    var amenities : [Text];
+    var cancellationPolicy : Text;
+    var checkInTime : Text;
+    var checkOutTime : Text;
+    var contactEmail : Text;
+    var contactPhone : Text;
+    var description : Text;
+    id : HotelId__338023847;
+    var location : Text;
+    var name : Text;
+    var photos : [ExternalBlob__671167343];
+    var status : HotelStatus__777858358
+  };
+type InquiryStatus__14405731 = {#Booked; #InReview; #New; #Responded};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type PaymentStatus__1050999476 = {#Failed; #Paid; #Pending; #Refunded};
+type RateCalendarId__121940482 = Nat;
+type RateCalendar__397872865 =
+  {
+    var available : Bool;
+    var date : Text;
+    id : RateCalendarId__121940482;
+    var minStay : Nat;
+    var priceOverride : Nat;
+    roomCategoryId : RoomCategoryId__735786577
+  };
+type RoomCategoryId__735786577 = Nat;
+type RoomCategory__340346165 =
+  {
+    var amenities : [Text];
+    var basePricePerNight : Nat;
+    var bedConfiguration : Text;
+    var description : Text;
+    hotelId : HotelId__338023847;
+    id : RoomCategoryId__735786577;
+    var maxOccupancy : Nat;
+    var name : Text;
+    var photos : [ExternalBlob__671167343]
+  };
+type RoomId__905989824 = Nat;
+type RoomInventory__953385606 =
+  {
+    hotelId : HotelId__338023847;
+    id : RoomId__905989824;
+    roomCategoryId : RoomCategoryId__735786577;
+    var roomNumber : Text;
+    var status : RoomStatus__859027865
+  };
+type RoomStatus__859027865 = {#Active; #Blocked; #Maintenance};
+type Timestamp__301639476 = Int;
+type UserRole__1073662873 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable banquetHallState :
+    {var nextBanquetHallId : BanquetHallId__657907770};
+  stable banquetHalls :
+    {
+      var root :
+        Node__46230540<BanquetHallId__657907770, BanquetHall__79884168>;
+      var size : Nat__490723111
+    };
+  stable banquetInquiries :
+    {
+      var root :
+        Node__46230540<BanquetInquiryId__549397745, BanquetInquiry__534345095>;
+      var size : Nat__490723111
+    };
+  stable banquetInquiryState :
+    {var nextBanquetInquiryId : BanquetInquiryId__549397745};
+  stable bookingState : {var nextBookingId : BookingId__572944220};
+  stable bookings :
+    {
+      var root : Node__46230540<BookingId__572944220, Booking__628731632>;
+      var size : Nat__490723111
+    };
+  stable corporatePackages :
+    {
+      var root :
+        Node__46230540<CorporatePackageId__918985559,
+                        CorporatePackage__339378561>;
+      var size : Nat__490723111
+    };
+  stable corporateState :
+    {var nextCorporatePackageId : CorporatePackageId__918985559};
+  stable hotelState : {var nextHotelId : HotelId__338023847};
+  stable hotels :
+    {
+      var root : Node__46230540<HotelId__338023847, Hotel__88975725>;
+      var size : Nat__490723111
+    };
+  stable paymentConfig :
+    {var razorpayKeyId : Text; var razorpayKeySecret : Text};
+  stable rateCalendar :
+    {
+      var root :
+        Node__46230540<RateCalendarId__121940482, RateCalendar__397872865>;
+      var size : Nat__490723111
+    };
+  stable rateState : {var nextRateCalendarId : RateCalendarId__121940482};
+  stable roomCategories :
+    {
+      var root :
+        Node__46230540<RoomCategoryId__735786577, RoomCategory__340346165>;
+      var size : Nat__490723111
+    };
+  stable roomCategoryState :
+    {var nextRoomCategoryId : RoomCategoryId__735786577};
+  stable roomInventory :
+    {
+      var root : Node__46230540<RoomId__905989824, RoomInventory__953385606>;
+      var size : Nat__490723111
+    };
+  stable roomInventoryState : {var nextRoomId : RoomId__905989824}
+};

@@ -1,0 +1,24 @@
+{
+  "overview": "EliteStay Hospitality is a full-stack hotel booking platform for 3 hotels in Nagpur. Guests can browse hotels and rooms, check availability, and book with Razorpay payment. Admins manage hotels, rooms, pricing, photos, bookings, banquets, and corporate packages through a protected admin panel.",
+  "features": [
+    "Hotel browsing with photo galleries for 3 Nagpur properties",
+    "Room availability search and booking with Razorpay checkout",
+    "Booking confirmation with reference number and receipt",
+    "Admin panel for hotel and room management with photo uploads",
+    "Admin booking management with status tracking and occupancy calendar",
+    "Corporate packages and banquet hall management",
+    "Role-based admin access via Internet Identity"
+  ],
+  "category": "hospitality",
+  "tags": [
+    "hotel",
+    "booking",
+    "hospitality",
+    "razorpay",
+    "admin-panel",
+    "nagpur",
+    "corporate",
+    "banquet"
+  ],
+  "last_updated": "2026-05-12T18:14:55.550Z"
+}

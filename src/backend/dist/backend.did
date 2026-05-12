@@ -1,0 +1,352 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type RoomStatus = 
+ variant {
+   Active;
+   Blocked;
+   Maintenance;
+ };
+type RoomInventoryPublic = 
+ record {
+   hotelId: HotelId;
+   id: RoomId;
+   roomCategoryId: RoomCategoryId;
+   roomNumber: text;
+   status: RoomStatus;
+ };
+type RoomInventoryInput = 
+ record {
+   hotelId: HotelId;
+   roomCategoryId: RoomCategoryId;
+   roomNumber: text;
+   status: RoomStatus;
+ };
+type RoomId = nat;
+type RoomCategoryPublic = 
+ record {
+   amenities: vec text;
+   basePricePerNight: nat;
+   bedConfiguration: text;
+   description: text;
+   hotelId: HotelId;
+   id: RoomCategoryId;
+   maxOccupancy: nat;
+   name: text;
+   photos: vec ExternalBlob;
+ };
+type RoomCategoryInput = 
+ record {
+   amenities: vec text;
+   basePricePerNight: nat;
+   bedConfiguration: text;
+   description: text;
+   hotelId: HotelId;
+   maxOccupancy: nat;
+   name: text;
+   photos: vec ExternalBlob;
+ };
+type RoomCategoryId = nat;
+type RateCalendarPublic = 
+ record {
+   available: bool;
+   date: text;
+   id: RateCalendarId;
+   minStay: nat;
+   priceOverride: nat;
+   roomCategoryId: RoomCategoryId;
+ };
+type RateCalendarInput = 
+ record {
+   available: bool;
+   date: text;
+   minStay: nat;
+   priceOverride: nat;
+   roomCategoryId: RoomCategoryId;
+ };
+type RateCalendarId = nat;
+type PaymentVerificationInput = 
+ record {
+   bookingId: BookingId;
+   razorpayOrderId: text;
+   razorpayPaymentId: text;
+   razorpaySignature: text;
+ };
+type PaymentStatus = 
+ variant {
+   Failed;
+   Paid;
+   Pending;
+   Refunded;
+ };
+type InquiryStatus = 
+ variant {
+   Booked;
+   InReview;
+   New;
+   Responded;
+ };
+type HotelStatus = 
+ variant {
+   Active;
+   Inactive;
+ };
+type HotelPublic = 
+ record {
+   address: text;
+   amenities: vec text;
+   cancellationPolicy: text;
+   checkInTime: text;
+   checkOutTime: text;
+   contactEmail: text;
+   contactPhone: text;
+   description: text;
+   id: HotelId;
+   location: text;
+   name: text;
+   photos: vec ExternalBlob;
+   status: HotelStatus;
+ };
+type HotelInput = 
+ record {
+   address: text;
+   amenities: vec text;
+   cancellationPolicy: text;
+   checkInTime: text;
+   checkOutTime: text;
+   contactEmail: text;
+   contactPhone: text;
+   description: text;
+   location: text;
+   name: text;
+   photos: vec ExternalBlob;
+   status: HotelStatus;
+ };
+type HotelId = nat;
+type ExternalBlob = blob;
+type CorporatePackagePublic = 
+ record {
+   description: text;
+   groupDiscountTiers: text;
+   hotelId: HotelId;
+   id: CorporatePackageId;
+   includedServices: vec text;
+   minStay: nat;
+   name: text;
+   ratePerRoomPerNight: nat;
+ };
+type CorporatePackageInput = 
+ record {
+   description: text;
+   groupDiscountTiers: text;
+   hotelId: HotelId;
+   includedServices: vec text;
+   minStay: nat;
+   name: text;
+   ratePerRoomPerNight: nat;
+ };
+type CorporatePackageId = nat;
+type BookingStatus = 
+ variant {
+   Cancelled;
+   CheckedIn;
+   CheckedOut;
+   Confirmed;
+   PendingPayment;
+ };
+type BookingPublic = 
+ record {
+   bookingStatus: BookingStatus;
+   checkIn: text;
+   checkOut: text;
+   createdAt: Timestamp;
+   guestCount: nat;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   hotelId: HotelId;
+   id: BookingId;
+   paymentStatus: PaymentStatus;
+   razorpayOrderId: text;
+   razorpayPaymentId: text;
+   roomId: RoomId;
+   specialRequests: text;
+   totalAmount: nat;
+ };
+type BookingInput = 
+ record {
+   checkIn: text;
+   checkOut: text;
+   guestCount: nat;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   hotelId: HotelId;
+   roomId: RoomId;
+   specialRequests: text;
+   totalAmount: nat;
+ };
+type BookingId = nat;
+type BanquetInquiryPublic = 
+ record {
+   adminNotes: text;
+   banquetHallId: BanquetHallId;
+   createdAt: Timestamp;
+   eventDate: text;
+   eventType: text;
+   guestCount: nat;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   hotelId: HotelId;
+   id: BanquetInquiryId;
+   message: text;
+   status: InquiryStatus;
+ };
+type BanquetInquiryInput = 
+ record {
+   banquetHallId: BanquetHallId;
+   eventDate: text;
+   eventType: text;
+   guestCount: nat;
+   guestEmail: text;
+   guestName: text;
+   guestPhone: text;
+   hotelId: HotelId;
+   message: text;
+ };
+type BanquetInquiryId = nat;
+type BanquetHallPublic = 
+ record {
+   amenities: vec text;
+   basePricing: nat;
+   capacity: nat;
+   description: text;
+   hotelId: HotelId;
+   id: BanquetHallId;
+   name: text;
+   photos: vec ExternalBlob;
+   status: HotelStatus;
+ };
+type BanquetHallInput = 
+ record {
+   amenities: vec text;
+   basePricing: nat;
+   capacity: nat;
+   description: text;
+   hotelId: HotelId;
+   name: text;
+   photos: vec ExternalBlob;
+   status: HotelStatus;
+ };
+type BanquetHallId = nat;
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  cancelBooking: (id: BookingId) -> (bool);
+  createBanquetHall: (input: BanquetHallInput) -> (BanquetHallId);
+  createBooking: (input: BookingInput) -> (BookingId);
+  createCorporatePackage: (input: CorporatePackageInput) ->
+   (CorporatePackageId);
+  createHotel: (input: HotelInput) -> (HotelId);
+  createRoomCategory: (input: RoomCategoryInput) -> (RoomCategoryId);
+  createRoomInventory: (input: RoomInventoryInput) -> (RoomId);
+  deleteBanquetHall: (id: BanquetHallId) -> (bool);
+  deleteCorporatePackage: (id: CorporatePackageId) -> (bool);
+  deleteHotel: (id: HotelId) -> (bool);
+  deleteRateCalendar: (id: RateCalendarId) -> (bool);
+  deleteRoomCategory: (id: RoomCategoryId) -> (bool);
+  deleteRoomInventory: (id: RoomId) -> (bool);
+  getBanquetHall: (id: BanquetHallId) -> (opt BanquetHallPublic) query;
+  getBanquetInquiry: (id: BanquetInquiryId) ->
+   (opt BanquetInquiryPublic) query;
+  getBooking: (id: BookingId) -> (opt BookingPublic) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getCorporatePackage: (id: CorporatePackageId) ->
+   (opt CorporatePackagePublic) query;
+  getHotel: (id: HotelId) -> (opt HotelPublic) query;
+  getRateCalendarEntry: (id: RateCalendarId) ->
+   (opt RateCalendarPublic) query;
+  getRoomCategory: (id: RoomCategoryId) -> (opt RoomCategoryPublic) query;
+  getRoomInventoryItem: (id: RoomId) -> (opt RoomInventoryPublic) query;
+  initiateRazorpayPayment: (bookingId: BookingId) -> (text);
+  isCallerAdmin: () -> (bool) query;
+  listBanquetHalls: (hotelId: opt HotelId) -> (vec BanquetHallPublic) query;
+  listBanquetInquiries: (hotelId: opt HotelId) ->
+   (vec BanquetInquiryPublic) query;
+  listBookings: () -> (vec BookingPublic) query;
+  listBookingsByHotel: (hotelId: HotelId) -> (vec BookingPublic) query;
+  listCorporatePackages: (hotelId: opt HotelId) ->
+   (vec CorporatePackagePublic) query;
+  listHotels: () -> (vec HotelPublic) query;
+  listRateCalendar: (roomCategoryId: RoomCategoryId) ->
+   (vec RateCalendarPublic) query;
+  listRoomCategories: (hotelId: opt HotelId) ->
+   (vec RoomCategoryPublic) query;
+  listRoomInventory: (hotelId: opt HotelId) ->
+   (vec RoomInventoryPublic) query;
+  seedHotels: () -> ();
+  setRazorpayKeys: (keyId: text, keySecret: text) -> ();
+  submitBanquetInquiry: (input: BanquetInquiryInput) -> (BanquetInquiryId);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateBanquetHall: (id: BanquetHallId, input: BanquetHallInput) -> (bool);
+  updateBookingStatus: (id: BookingId, status: BookingStatus) -> (bool);
+  updateCorporatePackage: (id: CorporatePackageId, input:
+   CorporatePackageInput) -> (bool);
+  updateHotel: (id: HotelId, input: HotelInput) -> (bool);
+  updateInquiryStatus: (id: BanquetInquiryId, status: InquiryStatus,
+   adminNotes: text) -> (bool);
+  updateRoomCategory: (id: RoomCategoryId, input: RoomCategoryInput) ->
+   (bool);
+  updateRoomInventory: (id: RoomId, input: RoomInventoryInput) -> (bool);
+  upsertRateCalendar: (input: RateCalendarInput) -> (RateCalendarId);
+  verifyRazorpayPayment: (input: PaymentVerificationInput) -> (bool);
+}
